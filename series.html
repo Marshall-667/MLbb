@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сериалы - StarNews</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <h1>⭐ StarNews</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-btn">Все новости</a>
+                    <a href="football.html" class="nav-btn">⚽ Футбол</a>
+                    <a href="music.html" class="nav-btn">🎵 Музыка</a>
+                    <a href="movies.html" class="nav-btn">🎬 Кино</a>
+                    <a href="series.html" class="nav-btn active">📺 Сериалы</a>
+                </nav>
+                <div class="date-display" id="currentDate"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero-section">
+                <div class="category-header">
+                    <h1>📺 Новости Сериалов</h1>
+                    <p>Свежие новости о сериалах, актерах и телешоу</p>
+                </div>
+            </section>
+
+            <section class="news-section">
+                <div class="section-header">
+                    <h2>Все новости</h2>
+                    <div class="sort-buttons">
+                        <button class="sort-btn active" data-sort="newest">Сначала новые</button>
+                        <button class="sort-btn" data-sort="popular">Популярные</button>
+                    </div>
+                </div>
+                <div class="news-grid" id="newsGrid">
+                    <!-- News cards will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>StarNews</h3>
+                    <p>Ваш ежедневный источник новостей о звездах спорта, музыки и кино</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="football.html">Футбол</a></li>
+                        <li><a href="music.html">Музыка</a></li>
+                        <li><a href="movies.html">Кино</a></li>
+                        <li><a href="series.html">Сериалы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>О нас</h3>
+                    <p>© 2024 StarNews. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load series news on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDate();
+            loadCategoryNews('series');
+            setupSortButtons();
+        });
+
+        function loadCategoryNews(category, sortType = 'newest') {
+            const newsGrid = document.getElementById('newsGrid');
+            let filteredNews = newsData.filter(news => news.category === category);
+            
+            if (sortType === 'newest') {
+                filteredNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (sortType === 'popular') {
+                filteredNews.sort((a, b) => b.views - a.views);
+            }
+            
+            if (filteredNews.length === 0) {
+                newsGrid.innerHTML = '<div class="no-news">Нет новостей в этой категории</div>';
+                return;
+            }
+            
+            newsGrid.innerHTML = filteredNews.map(news => `
+                <article class="news-card" onclick="window.location.href='news.html?id=${news.id}'">
+                    <img src="${news.image}" alt="${news.title}" class="news-card-image">
+                    <div class="news-card-content">
+                        <span class="news-card-tag">${categoryNames[news.category]}</span>
+                        <h3 class="news-card-title">${news.title}</h3>
+                        <p class="news-card-description">${news.description}</p>
+                        <div class="news-card-meta">
+                            <span>📅 ${formatDate(news.date)}</span>
+                            <span class="news-card-views">👁 ${formatViews(news.views)}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function setupSortButtons() {
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const sortType = this.dataset.sort;
+                    loadCategoryNews('series', sortType);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

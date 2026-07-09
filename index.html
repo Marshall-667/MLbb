@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarNews - Новости Звезд</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <h1>⭐ StarNews</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-btn active">Все новости</a>
+                    <a href="football.html" class="nav-btn">⚽ Футбол</a>
+                    <a href="music.html" class="nav-btn">🎵 Музыка</a>
+                    <a href="movies.html" class="nav-btn">🎬 Кино</a>
+                    <a href="series.html" class="nav-btn">📺 Сериалы</a>
+                </nav>
+                <div class="date-display" id="currentDate"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero-section">
+                <div class="hero-news" id="heroNews">
+                    <!-- Hero news will be loaded here -->
+                </div>
+            </section>
+
+            <section class="news-section">
+                <div class="section-header">
+                    <h2>Свежие новости</h2>
+                    <div class="sort-buttons">
+                        <button class="sort-btn active" data-sort="newest">Сначала новые</button>
+                        <button class="sort-btn" data-sort="popular">Популярные</button>
+                    </div>
+                </div>
+                <div class="news-grid" id="newsGrid">
+                    <!-- News cards will be loaded here -->
+                </div>
+            </section>
+
+            <section class="trending-section">
+                <div class="section-header">
+                    <h2>🔥 В тренде</h2>
+                </div>
+                <div class="trending-list" id="trendingList">
+                    <!-- Trending news will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>StarNews</h3>
+                    <p>Ваш ежедневный источник новостей о звездах спорта, музыки и кино</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="football.html">Футбол</a></li>
+                        <li><a href="music.html">Музыка</a></li>
+                        <li><a href="movies.html">Кино</a></li>
+                        <li><a href="series.html">Сериалы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>О нас</h3>
+                    <p>© 2024 StarNews. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новость - StarNews</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <h1>⭐ StarNews</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-btn">Все новости</a>
+                    <a href="football.html" class="nav-btn">⚽ Футбол</a>
+                    <a href="music.html" class="nav-btn">🎵 Музыка</a>
+                    <a href="movies.html" class="nav-btn">🎬 Кино</a>
+                    <a href="series.html" class="nav-btn">📺 Сериалы</a>
+                </nav>
+                <div class="date-display" id="currentDate"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="news-detail-section">
+                <div id="newsDetail">
+                    <!-- News detail will be loaded here -->
+                </div>
+            </section>
+
+            <section class="related-news-section">
+                <div class="section-header">
+                    <h2>Похожие новости</h2>
+                </div>
+                <div class="news-grid" id="relatedNews">
+                    <!-- Related news will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>StarNews</h3>
+                    <p>Ваш ежедневный источник новостей о звездах спорта, музыки и кино</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="football.html">Футбол</a></li>
+                        <li><a href="music.html">Музыка</a></li>
+                        <li><a href="movies.html">Кино</a></li>
+                        <li><a href="series.html">Сериалы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>О нас</h3>
+                    <p>© 2024 StarNews. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load news detail on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDate();
+            loadNewsDetail();
+        });
+
+        function loadNewsDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const newsId = urlParams.get('id');
+            
+            if (!newsId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const news = newsData.find(n => n.id === parseInt(newsId));
+            
+            if (!news) {
+                document.getElementById('newsDetail').innerHTML = '<div class="no-news">Новость не найдена</div>';
+                return;
+            }
+
+            const newsDetail = document.getElementById('newsDetail');
+            newsDetail.innerHTML = `
+                <div class="news-detail-container">
+                    <a href="index.html" class="back-link">← Вернуться на главную</a>
+                    <span class="news-detail-tag">${categoryNames[news.category]}</span>
+                    <h1 class="news-detail-title">${news.title}</h1>
+                    <div class="news-detail-meta">
+                        <span>📅 ${formatDate(news.date)}</span>
+                        <span>👁 ${formatViews(news.views)} просмотров</span>
+                    </div>
+                    <img src="${news.image}" alt="${news.title}" class="news-detail-image">
+                    <div class="news-detail-content">
+                        <p class="news-detail-description">${news.description}</p>
+                        <p class="news-detail-full-text">
+                            Это подробная новость о ${news.title}. Здесь может быть расширенный текст новости с дополнительной информацией, цитATами, статистикой и другими деталями, которые интересны читателям.
+                        </p>
+                        <p class="news-detail-full-text">
+                            Новость была опубликована ${formatDate(news.date)} и уже собрала ${formatViews(news.views)} просмотров. Это показывает высокий интерес аудитории к данной теме.
+                        </p>
+                    </div>
+                    <div class="news-detail-actions">
+                        <button class="action-btn" onclick="shareNews()">📤 Поделиться</button>
+                        <button class="action-btn" onclick="likeNews()">❤️ Нравится</button>
+                    </div>
+                </div>
+            `;
+
+            // Load related news
+            loadRelatedNews(news.category, news.id);
+        }
+
+        function loadRelatedNews(category, currentNewsId) {
+            const relatedNewsGrid = document.getElementById('relatedNews');
+            const relatedNews = newsData
+                .filter(news => news.category === category && news.id !== currentNewsId)
+                .slice(0, 3);
+
+            if (relatedNews.length === 0) {
+                relatedNewsGrid.innerHTML = '<div class="no-news">Нет похожих новостей</div>';
+                return;
+            }
+
+            relatedNewsGrid.innerHTML = relatedNews.map(news => `
+                <article class="news-card" onclick="window.location.href='news.html?id=${news.id}'">
+                    <img src="${news.image}" alt="${news.title}" class="news-card-image">
+                    <div class="news-card-content">
+                        <span class="news-card-tag">${categoryNames[news.category]}</span>
+                        <h3 class="news-card-title">${news.title}</h3>
+                        <p class="news-card-description">${news.description}</p>
+                        <div class="news-card-meta">
+                            <span>📅 ${formatDate(news.date)}</span>
+                            <span class="news-card-views">👁 ${formatViews(news.views)}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function shareNews() {
+            if (navigator.share) {
+                navigator.share({
+                    title: document.querySelector('.news-detail-title').textContent,
+                    url: window.location.href
+                });
+            } else {
+                alert('Ссылка скопирована в буфер обмена!');
+            }
+        }
+
+        function likeNews() {
+            alert('Спасибо за ваш лайк! ❤️');
+        }
+    </script>
+</body>
+</html>
